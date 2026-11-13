@@ -6,13 +6,14 @@ export type Lang = 'pt' | 'en'
 
 export const content = {
   pt: {
-    nav: { case: 'Caso', twin: 'Digital twin', cv: 'Experiência', skills: 'Competências', contact: 'Contato' },
+    nav: { case: 'Caso', twin: 'Digital twin', lab: 'Ensaios', cv: 'Experiência', skills: 'Competências', contact: 'Contato' },
     hero: {
       kicker: 'IoT Engineer · Smart City · Digital Twin',
       title: ['Do sensor no campo', 'ao digital twin.'],
       lead: 'Projeto e construo sistemas IoT de ponta a ponta: escolha de rede, protocolo e dispositivo, integração de fabricantes, plataforma, alertas e a visualização que vira decisão.',
       path: ['elétrica', 'firmware', 'redes', 'dados', 'plataforma', 'produto'],
       ctaCase: 'Ver o caso',
+      ctaLab: 'Ver ensaios',
       ctaContact: 'Falar comigo',
       hudTitle: 'twin · condomínio',
       hudSim: 'simulação',
@@ -29,6 +30,15 @@ export const content = {
         ['8', 'famílias de sensores integradas num único canal'],
         ['MIT', 'Data Science & Machine Learning'],
       ],
+    },
+    pages: {
+      title: 'Outras páginas',
+      items: [
+        { href: '/lab/split', tag: 'Ensaio · manutenção preditiva', title: 'Split 18.000 BTU', text: 'Falhas vistas só pela corrente, conferidas com medições publicadas.' },
+        { href: '/lab/camara-fria', tag: 'Ensaio · manutenção preditiva', title: 'Câmara fria', text: 'Alerta preditivo × alarme do controlador, dias antes.' },
+        { href: '/lab/kaggle/squares-in-squares', tag: 'Kaggle · otimização', title: 'Squares in Squares', text: 'Empacotar quadrados no menor quadrado, n = 1 a 1000.' },
+      ],
+      all: 'Todos os ensaios',
     },
     case: {
       kicker: 'Caso principal',
@@ -100,7 +110,7 @@ export const content = {
         {
           org: 'Unifique',
           role: 'Especialista de Produto IoT',
-          period: 'dez 2025 — hoje',
+          period: 'dez 2025 — nov 2026',
           bullets: [
             'Concebi e construí do zero a plataforma IoT multi-tenant descrita acima.',
             'Portfólio de dispositivos para cidade, condomínio e varejo: pesquisa, homologação e integração de fabricantes.',
@@ -161,13 +171,14 @@ export const content = {
   },
 
   en: {
-    nav: { case: 'Case', twin: 'Digital twin', cv: 'Experience', skills: 'Skills', contact: 'Contact' },
+    nav: { case: 'Case', twin: 'Digital twin', lab: 'Experiments', cv: 'Experience', skills: 'Skills', contact: 'Contact' },
     hero: {
       kicker: 'IoT Engineer · Smart City · Digital Twin',
       title: ['From the sensor in the field', 'to the digital twin.'],
       lead: 'I design and build end-to-end IoT systems: network, protocol and device choices, vendor integration, platform, alerting and the visualization that turns data into decisions.',
       path: ['electrical', 'firmware', 'networks', 'data', 'platform', 'product'],
       ctaCase: 'See the case',
+      ctaLab: 'See experiments',
       ctaContact: 'Get in touch',
       hudTitle: 'twin · residential',
       hudSim: 'simulation',
@@ -184,6 +195,15 @@ export const content = {
         ['8', 'sensor families through a single channel'],
         ['MIT', 'Data Science & Machine Learning'],
       ],
+    },
+    pages: {
+      title: 'More pages',
+      items: [
+        { href: '/lab/split', tag: 'Experiment · predictive maintenance', title: 'Split AC 18,000 BTU', text: 'Faults seen through current alone, checked against published measurements.' },
+        { href: '/lab/camara-fria', tag: 'Experiment · predictive maintenance', title: 'Cold room', text: 'Predictive alert vs. controller alarm, days ahead.' },
+        { href: '/lab/kaggle/squares-in-squares', tag: 'Kaggle · optimization', title: 'Squares in Squares', text: 'Pack unit squares into the smallest square, n = 1 to 1000.' },
+      ],
+      all: 'All experiments',
     },
     case: {
       kicker: 'Main case',
@@ -255,7 +275,7 @@ export const content = {
         {
           org: 'Unifique',
           role: 'IoT Product Specialist',
-          period: 'Dec 2025 — now',
+          period: 'Dec 2025 — Nov 2026',
           bullets: [
             'Conceived and built from scratch the multi-tenant IoT platform described above.',
             'Device portfolio for cities, residential and retail: research, certification and vendor integration.',

@@ -6,6 +6,7 @@ import { diagnose } from '@/lib/hvac/diagnose'
 import { UFPB } from '@/lib/hvac/ufpb'
 import BlockDiagram from './BlockDiagram'
 import Scope from './Scope'
+import MethodStrip from './MethodStrip'
 
 const SplitScene = dynamic(() => import('./SplitScene'), {
   ssr: false,
@@ -183,6 +184,11 @@ export default function LabApp() {
             </a>
           </div>
         </header>
+
+        <section aria-label="Método">
+          <Kicker>Método · do artigo ao resultado</Kicker>
+          <MethodStrip id="split" />
+        </section>
 
         {/* Simulador */}
         <section className="grid lg:grid-cols-[290px_1fr] gap-6 items-start">

@@ -5,6 +5,7 @@ import { HEALTHY, KNEE, LIM, simulate, type CRParams, type Run } from '@/lib/col
 import { predict, totalKwh } from '@/lib/coldroom/predict'
 import { optimize, penaltyCurve, type EconInputs } from '@/lib/coldroom/econ'
 import Scope from './Scope'
+import MethodStrip from './MethodStrip'
 
 const ColdRoomScene = dynamic(() => import('./ColdRoomScene'), {
   ssr: false,
@@ -248,6 +249,11 @@ export default function ColdRoomApp() {
             compara cada dia com um digital twin saudável e avisa antes. Mais degelo por demanda e o momento ótimo de recarga de gás.
           </p>
         </header>
+
+        <section aria-label="Método">
+          <Kicker>Método · da fonte ao resultado</Kicker>
+          <MethodStrip id="coldroom" />
+        </section>
 
         {/* Simulador */}
         <section className="grid lg:grid-cols-[290px_1fr] gap-6 items-start">

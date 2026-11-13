@@ -10,7 +10,7 @@ const TwinBuilding = dynamic(() => import('@/components/TwinBuilding'), { ssr: f
 
 const CONTACT = {
   whatsapp: 'https://wa.me/5521969847330',
-  email: 'samuel_.mota@hotmail.com',
+  email: 'samuelmota124@gmail.com',
   linkedin: 'https://www.linkedin.com/in/samuel--mota',
 }
 
@@ -61,6 +61,7 @@ export default function Page() {
           <div className="hidden md:flex gap-7 text-sm text-white/55">
             <a href="#caso" className="hover:text-white transition-colors">{t.nav.case}</a>
             <a href="#twin" className="hover:text-white transition-colors">{t.nav.twin}</a>
+            <a href="/lab" className="text-signal/90 hover:text-signal transition-colors">{t.nav.lab} →</a>
             <a href="#experiencia" className="hover:text-white transition-colors">{t.nav.cv}</a>
             <a href="#competencias" className="hover:text-white transition-colors">{t.nav.skills}</a>
             <a href="#contato" className="hover:text-white transition-colors">{t.nav.contact}</a>
@@ -103,6 +104,7 @@ export default function Page() {
 
             <div className="flex gap-3 flex-wrap">
               <a href="#caso" className="px-6 py-3 bg-signal text-black font-semibold rounded-lg hover:bg-signal/90 transition-colors">{t.hero.ctaCase}</a>
+              <a href="/lab" className="px-6 py-3 border border-signal/50 text-signal rounded-lg hover:border-signal hover:bg-signal/10 transition-colors">{t.hero.ctaLab} →</a>
               <a href="#contato" className="px-6 py-3 border border-white/15 text-white/80 rounded-lg hover:border-white/35 hover:text-white transition-colors">{t.hero.ctaContact}</a>
             </div>
           </div>
@@ -154,6 +156,26 @@ export default function Page() {
               <p className="text-sm text-white/50 leading-snug">{label}</p>
             </div>
           ))}
+        </div>
+
+        {/* Outras páginas */}
+        <div className="mt-12">
+          <div className="flex items-baseline justify-between gap-4 mb-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/35">{t.pages.title}</p>
+            <a href="/lab" className="font-mono text-xs text-white/50 hover:text-signal transition-colors">{t.pages.all} →</a>
+          </div>
+          <div className="grid md:grid-cols-3 gap-3">
+            {t.pages.items.map(p => (
+              <a key={p.href} href={p.href} className="group rounded-xl border border-white/10 bg-panel p-5 hover:border-signal/60 transition-colors">
+                <p className="font-mono text-[10px] uppercase tracking-widest text-signal/80 mb-2">{p.tag}</p>
+                <p className="font-display text-xl font-semibold flex items-center justify-between gap-2">
+                  {p.title}
+                  <span className="font-mono text-sm text-white/40 group-hover:text-signal transition-colors" aria-hidden>→</span>
+                </p>
+                <p className="text-sm text-white/50 leading-snug mt-1.5">{p.text}</p>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
