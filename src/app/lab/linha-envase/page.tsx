@@ -14,7 +14,7 @@ function Code({ children, title }: { children: string; title?: string }) {
   return (
     <figure className="rounded-xl border border-white/10 bg-black/40 overflow-hidden">
       {title && <figcaption className="px-4 py-2 border-b border-white/10 font-mono text-[11px] text-white/45">{title}</figcaption>}
-      <pre className="p-4 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-white/80">{children}</pre>
+      <pre className="p-4 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-white/80 [font-variant-ligatures:none]">{children}</pre>
     </figure>
   )
 }
