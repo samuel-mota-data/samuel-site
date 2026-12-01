@@ -72,6 +72,9 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
 .end h2{margin:0 0 6px;color:#fff}
 .end p{margin:0 0 14px;opacity:.9}
 .end .btn{background:#fff;color:#0e7c66}
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .end{color:#04221b}
+:root[data-theme="dark"] .end h2{color:#04221b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary,:root:not([data-theme="light"]) .end,:root:not([data-theme="light"]) .end h2{color:#04221b}}
 </style>
 </head>
 <body>
