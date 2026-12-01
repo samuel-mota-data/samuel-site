@@ -29,9 +29,9 @@ const PREDICTIVE: Project[] = [
 const INDUSTRY: Project[] = [
   {
     href: '/lab/linha-envase',
-    title: 'Linha de envase ao vivo',
-    text: 'Node-RED calcula o OEE, o Grafana Live transmite e um widget custom desenha a linha com alarme de parada.',
-    tags: ['Node-RED', 'Grafana Live', 'widget custom', 'OEE'],
+    title: 'Do CLP ao Grafana: linha de envase ao vivo',
+    text: 'OPC-UA e Modbus crus, timestamp na borda, contador com rollover, microparadas, OEE por tempo, InfluxDB com buffer e Grafana ao vivo, em Docker.',
+    tags: ['Node-RED', 'InfluxDB', 'Grafana Live', 'OEE'],
   },
 ]
 
