@@ -99,8 +99,8 @@ export default function Page() {
             Do CLP ao Grafana: o caminho real do dado numa linha de envase
           </h1>
           <p className="mt-5 text-lg text-white/70 max-w-3xl leading-relaxed">
-            O painel é a parte fácil. O trabalho está antes dele: o CLP não manda &quot;garrafas por minuto&quot;, manda um registrador
-            com o valor multiplicado por 10. O contador dá a volta no 65535. O relógio do CLP está adiantado. A rede entrega leitura fora
+            O painel é a última parte. Antes dele, o dado precisa chegar certo: o CLP manda a velocidade num registrador, multiplicada
+            por 10. O contador dá a volta no 65535. O relógio do CLP está adiantado. A rede entrega leitura fora
             de ordem. O banco cai bem na hora da troca de turno.
           </p>
           <p className="mt-3 text-white/70 max-w-3xl leading-relaxed">
@@ -234,16 +234,16 @@ out.cont_bruto = (hr[3] * 65536) + hr[2];`}</Code>
           <Lista itens={[
             <>A ordem das palavras (ABCD, CDAB, BADC…) muda de fabricante para fabricante. Errar aqui dá um contador que pula milhões de garrafas de uma leitura para outra.</>,
             <>No OPC-UA, só <C>Good</C> é confiável. Um <C>UncertainLastUsableValue</C> entra no banco, mas marcado como qualidade &quot;incerta&quot;.</>,
-            <>Falha de comunicação (<C>ETIMEDOUT</C>) não vira zero. Vira amostra com qualidade &quot;ruim&quot;. Zero seria mentir que a máquina parou.</>,
+            <>Falha de comunicação (<C>ETIMEDOUT</C>) vira amostra com qualidade &quot;ruim&quot;. Zero no lugar dela diria que a máquina parou.</>,
           ]} />
         </Etapa>
 
-        <Etapa n={3} titulo="Timestamp: carimbar na borda, nunca no servidor" problema="Modbus não manda horário. O relógio do CLP da Enchedora está 3,2 s adiantado. E entre a fábrica e o servidor, a rede às vezes entrega uma leitura 2,6 s atrasada, depois da seguinte.">
+        <Etapa n={3} titulo="Timestamp: carimbar na borda, no momento da leitura" problema="Modbus não manda horário. O relógio do CLP da Enchedora está 3,2 s adiantado. E entre a fábrica e o servidor, a rede às vezes entrega uma leitura 2,6 s atrasada, depois da seguinte.">
           <P>Três regras que eu sigo:</P>
           <Lista itens={[
             <><b className="text-white">O horário é o da leitura.</b> O gateway carimba <C>ts_borda</C> no momento em que leu o CLP. Se o servidor carimbar na chegada, todo atraso de rede vira distorção no gráfico.</>,
             <><b className="text-white">sourceTimestamp só se o relógio for confiável.</b> Se o horário do CLP difere da borda em mais de 2 s, fica o da borda e o desvio vai para o banco. No painel, o card &quot;Desvio do relógio do CLP&quot; mostra 3,2 s. É o aviso para alguém configurar o NTP do CLP.</>,
-            <><b className="text-white">Amostra fora de ordem não entra no cálculo.</b> Ela vai para o banco com o horário original (série temporal aceita), mas não passa pelo contador nem pelo estado.</>,
+            <><b className="text-white">Amostra fora de ordem vai só para o banco.</b> Entra com o horário original (série temporal aceita) e fica fora do contador e do estado.</>,
           ]} />
           <Code title="nó function · Timestamp e ordem (trecho)">{`if (p.ts <= ultimo) {                       // chegou depois de uma mais nova
   p.atrasada_ms = ultimo - p.ts;
@@ -261,7 +261,7 @@ p.ts_ns = (BigInt(p.ts) * 1000000n).toString();`}</Code>
           </P>
         </Etapa>
 
-        <Etapa n={4} titulo="Contador acumulado → produção do intervalo" problema="O CLP não diz quantas garrafas saíram agora; diz o total desde sempre. E esse total dá a volta: no UINT16, depois de 65535 vem 0. Também zera quando trocam o CLP ou alguém aperta o reset.">
+        <Etapa n={4} titulo="Contador acumulado → produção do intervalo" problema="O CLP manda o total de garrafas desde sempre. E esse total dá a volta: no UINT16, depois de 65535 vem 0. Também zera quando trocam o CLP ou alguém aperta o reset.">
           <Code title="nó function · Contador → delta">{`function delta(atual, anterior, bits, maxPorIntervalo) {
   const mod = 2 ** bits;
   const d = ((atual - anterior) % mod + mod) % mod;   // trata a volta pelo zero
@@ -290,7 +290,7 @@ const max = Math.ceil((900 / 60) * (p.dt_ms / 1000) * 2) + 5;`}</Code>
           </P>
         </Etapa>
 
-        <Etapa n={5} titulo="Estado da máquina e paradas" problema="Quatro bits ligados ao mesmo tempo não são um estado. E parada de 4 segundos não é a mesma coisa que parada de 20 minutos: uma se resolve com ajuste fino, a outra com manutenção.">
+        <Etapa n={5} titulo="Estado da máquina e paradas" problema="Quatro bits podem estar ligados ao mesmo tempo, e o painel precisa de um estado só. E parada de 4 segundos se resolve com ajuste fino; parada de 20 minutos, com manutenção.">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 max-w-4xl">
             {ESTADOS.map(([n, c, d], i) => (
               <div key={n} className="flex items-start gap-3 rounded-lg border border-white/10 bg-panel px-3 py-2.5">
@@ -318,13 +318,13 @@ evento = {
   cod_falha: ant.cod, motivo: FALHAS[ant.cod]      // 205 → "falta de cola"
 };`}</Code>
           <Lista itens={[
-            <><b className="text-white">Causa própria × externa.</b> A Enchedora bloqueada não está quebrada: está esperando a Rotuladora. Sem essa separação, a manutenção corre para a máquina errada.</>,
+            <><b className="text-white">Causa própria × externa.</b> A Enchedora bloqueada está esperando a Rotuladora. Sem essa separação, a manutenção corre para a máquina errada.</>,
             <><b className="text-white">Microparada.</b> Na demo, até 10 s. Em fábrica costuma ficar entre 2 e 5 minutos. Elas não aparecem no apontamento manual do operador, mas somadas costumam ser a maior perda do turno.</>,
             <><b className="text-white">Evento é uma medida própria no banco.</b> Assim o Pareto de paradas e a tabela de últimas paradas viram consultas simples.</>,
           ]} />
         </Etapa>
 
-        <Etapa n={6} titulo="OEE por tempo, não por número de amostras" problema="Contar amostras supõe que todas chegaram, a cada 1 s certinho. Na prática há buracos e timeouts. E qual máquina define o OEE da linha?">
+        <Etapa n={6} titulo="OEE calculado pelo tempo" problema="Contar amostras supõe que todas chegaram, a cada 1 s certinho. Na prática há buracos e timeouts. E qual máquina define o OEE da linha?">
           <Code title="nó function · OEE por tempo (janela móvel de 15 min)">{`const dtSeg = Math.min(p.dt_ms || 1000, 2000) / 1000;   // buraco não vira tempo rodando
 jan.push({ ts: p.ts, dt: dtSeg, com_dado, rodando, prod: p.prod, ref: p.refugo });
 while (jan[0].ts < p.ts - JANELA_MS) jan.shift();
@@ -343,7 +343,7 @@ p.oee = disp * perf * qual;
 p.cobertura = planejado / total;   // quanto da janela tem dado confiável`}</Code>
           <Lista itens={[
             <><b className="text-white">Cobertura.</b> Um OEE de 82% com 60% de cobertura não vale o mesmo que 82% com 99%. O painel mostra os dois lado a lado.</>,
-            <><b className="text-white">OEE da linha = OEE do gargalo.</b> A Rotuladora dita o ritmo; medir na Paletizadora esconderia a perda, porque ela fica &quot;sem material&quot; e não &quot;em falha&quot;.</>,
+            <><b className="text-white">OEE da linha = OEE do gargalo.</b> A Rotuladora dita o ritmo; medir na Paletizadora esconderia a perda, porque ela aparece como &quot;sem material&quot;.</>,
             <><b className="text-white">Refugo pior logo depois da parada.</b> O simulador aumenta o refugo nos 5 s após cada retomada, como acontece com cola e rótulo esfriando. A qualidade cai junto.</>,
           ]} />
         </Etapa>
@@ -375,7 +375,7 @@ if (msg.topic === 'resposta') {
           ]} />
         </Etapa>
 
-        <Etapa n={8} titulo="Grafana: histórico pelo banco, tempo real pelo Live" problema="Consultar o banco a cada segundo para 50 telas na fábrica pesa. E o operador precisa ver a parada no segundo em que acontece, não no próximo refresh.">
+        <Etapa n={8} titulo="Grafana: histórico pelo banco, tempo real pelo Live" problema="Consultar o banco a cada segundo para 50 telas na fábrica pesa. E o operador precisa ver a parada no segundo em que ela acontece.">
           <P>Duas vias saindo do mesmo fluxo:</P>
           <Lista itens={[
             <><b className="text-white">Ao vivo:</b> um nó junta o último estado das 3 máquinas e faz <C>POST /api/live/push/linha</C> por segundo, com token de service account. O Grafana empurra por WebSocket para todas as telas abertas. Sem banco no meio.</>,
