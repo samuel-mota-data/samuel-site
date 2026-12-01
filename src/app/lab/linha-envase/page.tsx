@@ -4,6 +4,13 @@ export const metadata: Metadata = {
   title: 'Do CLP ao Grafana: o caminho real do dado · Lab · Samuel Mota',
   description:
     'Linha de envase com 3 máquinas (OPC-UA e Modbus): payload cru, timestamp na borda, contador com rollover, estado e microparadas, OEE por tempo, InfluxDB com buffer store-and-forward e Grafana ao vivo. JavaScript puro no Node-RED, rodando em Docker.',
+  openGraph: {
+    title: 'Do CLP ao Grafana: o caminho real do dado numa linha de envase',
+    description: 'Linha de envase simulada com OPC-UA e Modbus: Node-RED, InfluxDB e Grafana ao vivo, com o código de cada nó.',
+    url: '/lab/linha-envase',
+    type: 'article',
+    images: [{ url: '/lab/linha-envase/og.jpg', width: 1200, height: 630, alt: 'Painel Grafana da linha de envase com OEE e estado das máquinas' }],
+  },
 }
 
 const BASE = '/lab/linha-envase'
