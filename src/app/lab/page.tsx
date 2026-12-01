@@ -26,6 +26,15 @@ const PREDICTIVE: Project[] = [
   },
 ]
 
+const INDUSTRY: Project[] = [
+  {
+    href: '/lab/linha-envase',
+    title: 'Linha de envase ao vivo',
+    text: 'Node-RED calcula o OEE, o Grafana Live transmite e um widget custom desenha a linha com alarme de parada.',
+    tags: ['Node-RED', 'Grafana Live', 'widget custom', 'OEE'],
+  },
+]
+
 const OTHER: Project[] = [
   {
     href: '/lab/kaggle/squares-in-squares',
@@ -92,6 +101,15 @@ export default function LabIndex() {
           </ol>
           <div className="mt-10 grid md:grid-cols-2 gap-5">
             {PREDICTIVE.map(p => <Card key={p.href} p={p} />)}
+          </div>
+        </section>
+
+        <section className="border-t border-white/5 pt-14">
+          <p className="font-mono text-[11px] sm:text-xs text-signal uppercase tracking-[0.22em] mb-3">Indústria · Dados de produção</p>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">Do CLP ao painel</h2>
+          <p className="mt-3 text-white/55 max-w-2xl text-sm">Coleta, cálculo de OEE e visualização em tempo real, com as ferramentas do chão de fábrica.</p>
+          <div className="mt-8 grid md:grid-cols-2 gap-5">
+            {INDUSTRY.map(p => <Card key={p.href} p={p} />)}
           </div>
         </section>
 
